@@ -6,7 +6,7 @@
 </div>
 
 
-Curso estêÂ¡tico do INEMA.CLUB PRO para profissionais 40+ que jêÂ¡ usam um chat de IA de
+Curso estêÂ¡tico do ARCKHÉ AI PRO para profissionais 40+ que jêÂ¡ usam um chat de IA de
 vez em quando e querem parar de improvisar. Sete aulas de 20 a 25 minutos.
 
 **VocêÂª sai com:** pastas por frente de trabalho, uma ficha de orientaêÂ§êÂ£o escrita, um

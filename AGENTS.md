@@ -1,10 +1,10 @@
 # OSWork v5 — ediçêo 40+ leigo
 
-Curso estático INEMA.CLUB PRO sobre organizar o próprio ambiente de IA.
+Curso estático ARCKHÉ AI PRO sobre organizar o próprio ambiente de IA.
 Repositório independente: a ediçêo v2 (público técnico) vive em `../oswork` e **nêo**
 compartilha código, conteúdo nem estado com este.
 
-- **Conta e autoria:** `inematds <inematds@gmail.com>`, author e committer.
+- **Conta e autoria:** `linnoff88-dev <linnoff88-dev@gmail.com>`, author e committer.
 - **Formato:** `formato-curso-v5` (página única, dark editorial, contrato pedagógico 40+).
   Motor em `assets/curso.js` + `assets/aula.css`, copiados da skill sem alteraçêo.
 - **Público e descoberta:** registrados no topo de `curso.html` e em `context/curriculo.md`.

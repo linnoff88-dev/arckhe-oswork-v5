@@ -77,7 +77,7 @@ HARD RULES:
 - Preserve EVERY HTML tag, attribute, id, class name and HTML entity exactly as given. Translate only the human-readable text between tags and inside quoted UI labels. A string like '<p class="lbl">Tempo</p>' must come back as '<p class="lbl">Time</p>' — the markup is untouched.
 - Preserve leading and trailing spaces exactly. Several strings are sentence fragments joined at runtime (e.g. ' seções · abrir →'); keeping the spaces is required or the interface breaks.
 - Preserve the characters · — ✓ ↓ ← → ~ and any emoji-free typography exactly.
-- OSWork is a product name: never translate it. INEMA.CLUB and INEMA.PRO are brand names: never translate them.
+- OSWork is a product name: never translate it. ARCKHÉ AI and ARCKHÉ.PRO are brand names: never translate them.
 - Keep file names, folder names, paths, URLs and identifiers unchanged.
 - This is a course for people over 40 who have never programmed. Use plain, warm, adult language. Never infantilize, never hype, never mention age as a limitation. Keep sentences short and in active voice, addressing the reader directly.
 - The course deliberately avoids platform jargon. Do NOT introduce the words: terminal, install, script, server, repository, commit, branch, Git, JSON, pipeline, config file, API, deploy, CLI, directory, plugin, encoding. Use everyday words (say "folder", never "directory").
