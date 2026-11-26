@@ -8,10 +8,10 @@ Cobre três superfícies:
   1. curso.html  — nós de texto, atributos que o aluno lê, e os cartões (JSON)
   2. landing.html — idem
   3. assets/curso.js — os literais de interface, por deslocamento (offset), para o
-     build poder recortar com precisão em vez de fazer substituição cega.
+     build poder recortar com precisêo em vez de fazer substituiçêo cega.
 
-Não traduz: identificadores, seletores, classes, nomes de arquivo, data-ex
-(marcador de profissão), data-answer/data-k, e o nome do produto OSWork.
+Nêo traduz: identificadores, seletores, classes, nomes de arquivo, data-ex
+(marcador de profissêo), data-answer/data-k, e o nome do produto OSWork.
 """
 import html
 import json
@@ -25,19 +25,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # atributos cujo valor o aluno lê na tela
 ATTRS = ("data-cap", "data-def", "data-fb", "aria-label", "title", "alt", "placeholder")
-# nunca entram em tradução
+# nunca entram em traduçêo
 PULAR_TAGS = {"script", "style"}
 
-# literais de curso.js que NÃO são texto de interface (classe, seletor, CSS, flag)
+# literais de curso.js que NêO sêo texto de interface (classe, seletor, CSS, flag)
 JS_DENY = {
     "use strict", "side back", " done", "-45% 0px -45% 0px",
     "schema inválido",
 }
 
-# Rótulos de interface que são uma palavra minúscula só — o filtro genérico os
+# Rótulos de interface que sêo uma palavra minúscula só — o filtro genérico os
 # confundiria com nome de classe ou de atributo. Cada âncora abaixo captura a
 # ocorrência EXATA (grupo 1), o que resolve o caso de 'papel', que aparece duas
-# vezes seguidas: a primeira é a chave do tema e não pode ser traduzida, a segunda
+# vezes seguidas: a primeira é a chave do tema e nêo pode ser traduzida, a segunda
 # é o rótulo que o aluno lê.
 JS_ANCORAS = [
     r"\['dark',\s*'(escuro)'\]",
@@ -56,7 +56,7 @@ def texto_util(s):
     return len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", t)) > 0
 
 
-# Os nomes dos idiomas aparecem iguais nas três versões, por convenção do seletor:
+# Os nomes dos idiomas aparecem iguais nas três versões, por convençêo do seletor:
 # "Português | English | Español". Traduzi-los daria "Portuguese | English | Spanish"
 # em inglês, o que confunde quem procura a sua própria língua.
 NAO_TRADUZ = {"Português", "English", "Español"}
@@ -136,7 +136,7 @@ def do_js(caminho, bag):
 
 # Rótulos que o CSS gera com content: — superfície invisível ao HTML e ao JS, mas
 # que o aluno lê na tela. Sem isto, "PROMESSA" e "seguro" ficam em português em
-# todos os idiomas, e nenhum portão de HTML acusa.
+# todos os idiomas, e nenhum portêo de HTML acusa.
 CSS_TEXTOS = {
     ".promise::before": "PROMESSA",
     ".psafe::before": "✓ seguro — ",

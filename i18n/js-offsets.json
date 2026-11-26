@@ -12,7 +12,7 @@
   {
     "inicio": 440,
     "fim": 557,
-    "valor": "<div class=\"seltb\" id=\"seltb\"><button data-a=\"hl\">grifar</button><button data-a=\"card\">grifar + cartão</button></div>"
+    "valor": "<div class=\"seltb\" id=\"seltb\"><button data-a=\"hl\">grifar</button><button data-a=\"card\">grifar + cartêo</button></div>"
   },
   {
     "inicio": 658,
@@ -317,12 +317,12 @@
   {
     "inicio": 21770,
     "fim": 21776,
-    "valor": "Seção "
+    "valor": "Seçêo "
   },
   {
     "inicio": 26660,
     "fim": 26752,
-    "valor": "<p class=\"revempty\">Nada para revisar agora. Volte amanhã &mdash; ou grife mais trechos.</p>"
+    "valor": "<p class=\"revempty\">Nada para revisar agora. Volte amanhê &mdash; ou grife mais trechos.</p>"
   },
   {
     "inicio": 27128,

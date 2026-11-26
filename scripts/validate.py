@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Portão mecânico do formato-curso-v5 para o OSWork v5.
+"""Portêo mecânico do formato-curso-v5 para o OSWork v5.
 
-Confere o conteúdo real — nunca a autodeclaração (CHECKLIST-V5 §3, nota de escopo).
+Confere o conteúdo real — nunca a autodeclaraçêo (CHECKLIST-V5 §3, nota de escopo).
 Uso:  python3 scripts/validate.py [arquivo.html ...]
 Sem argumento, valida curso.html.
 """
@@ -26,7 +26,7 @@ QUADROS = ("qerr", "qbefore-after", "qapply", "qsteps", "qanchor")
 EMOJI = re.compile(
     "[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F2FF←-⇿⬀-⯿]"
 )
-# setas tipográficas usadas como chrome pelo próprio template (↓ ← → ✓ ✕) não contam
+# setas tipográficas usadas como chrome pelo próprio template (↓ ← → ✓ ✕) nêo contam
 CHROME_OK = set("←→↓↑✓✕—…·")
 
 erros = []
@@ -102,18 +102,18 @@ def checa_aula(num, view, tipo_esperado=None):
     if not re.search(r'data-ptask="', view):
         falha(f"{p}: prática sem passos verificáveis (input[data-ptask])")
 
-    # --- exemplo por profissão e apoio visual em 100% dos steps ---
+    # --- exemplo por profissêo e apoio visual em 100% dos steps ---
     for i, s in enumerate(steps, 1):
         if not re.search(r'<p data-ex="', s):
-            falha(f"{p} step {i}: sem exemplo-profissão marcado (<p data-ex=...>)")
+            falha(f"{p} step {i}: sem exemplo-profissêo marcado (<p data-ex=...>)")
         else:
             for ex in re.findall(r'data-ex="([^"]*)"', s):
                 if ex.lower() not in PROFISSOES:
-                    falha(f"{p} step {i}: data-ex=\"{ex}\" não é profissão da descoberta")
+                    falha(f"{p} step {i}: data-ex=\"{ex}\" nêo é profissêo da descoberta")
     figs = set(re.findall(r'class="fig[^"]*"[^>]*data-fig="(\d+)"', view))
     stepfigs = set(re.findall(r'<section class="step"[^>]*data-fig="(\d+)"', view))
     if stepfigs != figs or len(figs) != k:
-        falha(f"{p}: apoio visual não cobre 100% dos steps "
+        falha(f"{p}: apoio visual nêo cobre 100% dos steps "
               f"(steps={sorted(stepfigs)} figs={sorted(figs)} k={k})")
     for f in re.findall(r'<div class="fig(?: on)?"[^>]*>', view):
         if "data-cap=" not in f:
@@ -125,12 +125,12 @@ def checa_aula(num, view, tipo_esperado=None):
     tem_cards = bool(re.search(r'id="cards-%s"' % num, view))
     tipos = len(usados) + (1 if tem_quiz else 0) + (1 if tem_cards else 0)
     if tipos > 5:
-        falha(f"{p}: pool de fixação com {tipos} tipos — teto é 5 ({usados})")
+        falha(f"{p}: pool de fixaçêo com {tipos} tipos — teto é 5 ({usados})")
     if tipo_esperado == "FUNDAMENTO" and not tem_quiz:
         falha(f"{p}: aula FUNDAMENTO sem teste-se (quiz data-fb)")
     for q in re.findall(r'<div class="quiz"[^>]*data-answer="([^"]+)"(.*?)</div>', view, re.S):
         if f'data-k="{q[0]}"' not in q[1] or "data-fb=" not in q[1]:
-            falha(f"{p}: quiz sem data-fb na opção certa")
+            falha(f"{p}: quiz sem data-fb na opçêo certa")
     if len(re.findall(r'class="qanchor"', view)) > 1:
         falha(f"{p}: mais de uma .qanchor")
     # densidade: nenhum par de steps adjacentes com quadro funcional
@@ -149,7 +149,7 @@ def checa_aula(num, view, tipo_esperado=None):
         if len(base) < 2:
             falha(f"{p}: .qapply com menos de 2 profissões distintas")
 
-    # --- cartões: forma + anti-duplicação ---
+    # --- cartões: forma + anti-duplicaçêo ---
     recap = re.search(r'<div class="recap-autor">(.*?)</div>', view, re.S)
     recap_tokens = normaliza(recap.group(1)) if recap else []
     cards_raw = re.search(r'id="cards-%s"[^>]*>(.*?)</script>' % num, view, re.S)
@@ -167,20 +167,20 @@ def checa_aula(num, view, tipo_esperado=None):
             bt = normaliza(b)
             for i in range(max(0, len(bt) - 5)):
                 if tuple(bt[i:i + 6]) in seis:
-                    falha(f"{p}: verso de cartão repete ≥6 palavras do recap: "
+                    falha(f"{p}: verso de cartêo repete ≥6 palavras do recap: "
                           f"{' '.join(bt[i:i + 6])}")
                     break
         for f in fronts:
             if "?" not in f:
-                falha(f"{p}: cartão-afirmação (frente sem pergunta): {f[:60]}")
+                falha(f"{p}: cartêo-afirmaçêo (frente sem pergunta): {f[:60]}")
             ft = normaliza(f)
             for i in range(max(0, len(ft) - 5)):
                 if tuple(ft[i:i + 6]) in seis:
-                    falha(f"{p}: cartão repete ≥6 palavras do recap: "
+                    falha(f"{p}: cartêo repete ≥6 palavras do recap: "
                           f"{' '.join(ft[i:i + 6])}")
                     break
 
-    # --- recap não pergunta ---
+    # --- recap nêo pergunta ---
     if recap and "?" in re.sub(r"<[^>]+>", "", recap.group(1)):
         falha(f"{p}: .recap-autor contém pergunta (é síntese, nunca recall)")
 
@@ -213,7 +213,7 @@ def checa_aula(num, view, tipo_esperado=None):
                 falha(f"{p}: teste-se-FUND deve ser [OK] em FUNDAMENTO")
             if tipo != "FUNDAMENTO" and mk.group(1) != "N/A":
                 falha(f"{p}: teste-se-FUND deve ser [N/A] fora de FUNDAMENTO "
-                      f"(marcador reflete a obrigação, não a presença)")
+                      f"(marcador reflete a obrigaçêo, nêo a presença)")
 
     # --- tempo calculado vs declarado ---
     nq = len(re.findall(r'class="quiz"', view))
@@ -232,7 +232,7 @@ def main():
     alvos = sys.argv[1:] or [os.path.join(ROOT, "curso.html")]
     for alvo in alvos:
         if not os.path.exists(alvo):
-            falha(f"arquivo não encontrado: {alvo}")
+            falha(f"arquivo nêo encontrado: {alvo}")
             continue
         doc = open(alvo, encoding="utf-8").read()
         views = re.findall(r'<section class="view" id="v-aula-(\d+)"(.*?)\n</section>',
@@ -253,23 +253,23 @@ def main():
         for pat in SENTINELA:
             for m in re.finditer(pat, vis, re.I):
                 ctx = vis[max(0, m.start() - 70):m.end() + 70].replace("\n", " ")
-                falha(f"jargão-sentinela '{m.group(0)}' no texto do aluno: …{ctx.strip()}…")
+                falha(f"jargêo-sentinela '{m.group(0)}' no texto do aluno: …{ctx.strip()}…")
         if len(re.findall(r'class="gterm"', doc)) < 1:
             falha("zero .gterm no curso inteiro — glossário de domínio esquecido")
         for ch in set(EMOJI.findall(vis)) - CHROME_OK:
             falha(f"emoji/símbolo decorativo no texto: {ch!r}")
         if "!!" in vis:
-            falha("exclamação dupla no texto (regra de clímax)")
+            falha("exclamaçêo dupla no texto (regra de clímax)")
         if re.search(r"imagine uma empresa|empresa X|profissional qualquer", vis, re.I):
             falha("placeholder genérico no texto")
         sem_com = re.sub(r"<!--.*?-->", " ", doc, flags=re.S)
         if "termdemo" in sem_com:
-            falha(".termdemo presente — currículo não tem comando real (decisão registrada)")
+            falha(".termdemo presente — currículo nêo tem comando real (decisêo registrada)")
 
         print(f"\n== {os.path.basename(alvo)} — {len(views)} aulas ==")
         for num, r in resumo:
             print(f"  aula {num}: {r['k']} steps · {r['cards']} cartões · "
-                  f"{r['tempo']}min (calc {r['calc']}) · {r['tipos']} tipos de fixação")
+                  f"{r['tempo']}min (calc {r['calc']}) · {r['tipos']} tipos de fixaçêo")
         tot = sum(r["tempo"] for _, r in resumo)
         print(f"  total: {tot}min")
 

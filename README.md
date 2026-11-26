@@ -1,4 +1,4 @@
-﻿# OSWork v5 â€” Organize seu ambiente de IA
+ï»¿# OSWork v5 ê¢â¬â Organize seu ambiente de IA
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,18 +6,18 @@
 </div>
 
 
-Curso estÃ¡tico do INEMA.CLUB PRO para profissionais 40+ que jÃ¡ usam um chat de IA de
+Curso estêÂ¡tico do INEMA.CLUB PRO para profissionais 40+ que jêÂ¡ usam um chat de IA de
 vez em quando e querem parar de improvisar. Sete aulas de 20 a 25 minutos.
 
-**VocÃª sai com:** pastas por frente de trabalho, uma ficha de orientaÃ§Ã£o escrita, um
-molde de pedido que se reusa e uma rotina de conferÃªncia.
+**VocêÂª sai com:** pastas por frente de trabalho, uma ficha de orientaêÂ§êÂ£o escrita, um
+molde de pedido que se reusa e uma rotina de conferêÂªncia.
 
-**NÃ£o tem:** programaÃ§Ã£o, tela de comandos, instalaÃ§Ã£o de nada.
+**NêÂ£o tem:** programaêÂ§êÂ£o, tela de comandos, instalaêÂ§êÂ£o de nada.
 
-Abra `landing.html` ou vÃ¡ direto para `curso.html#trilha`. Funciona offline, em
-`file://`, e guarda o seu progresso no prÃ³prio navegador.
+Abra `landing.html` ou vêÂ¡ direto para `curso.html#trilha`. Funciona offline, em
+`file://`, e guarda o seu progresso no prêÂ³prio navegador.
 
-EdiÃ§Ã£o para pÃºblico tÃ©cnico: repositÃ³rio `oswork`.
+EdiêÂ§êÂ£o para pêÂºblico têÂ©cnico: repositêÂ³rio `oswork`.
 
 ---
 
