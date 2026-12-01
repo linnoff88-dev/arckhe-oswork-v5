@@ -1,27 +1,16 @@
-ï»¿# OSWork v5 ê¢â¬â Organize seu ambiente de IA
+[![arckhe-oswork-v5 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-oswork-v5/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# OSWork v5 — Organize seu ambiente de IA
 
-
-Curso estêÂ¡tico do ARCKHÉ AI PRO para profissionais 40+ que jêÂ¡ usam um chat de IA de
+Curso estático do ARCKHÉ AI para profissionais 40+ que já usam um chat de IA de
 vez em quando e querem parar de improvisar. Sete aulas de 20 a 25 minutos.
 
-**VocêÂª sai com:** pastas por frente de trabalho, uma ficha de orientaêÂ§êÂ£o escrita, um
-molde de pedido que se reusa e uma rotina de conferêÂªncia.
+**Você sai com:** pastas por frente de trabalho, uma ficha de orientação escrita, um
+molde de pedido que se reusa e uma rotina de conferência.
 
-**NêÂ£o tem:** programaêÂ§êÂ£o, tela de comandos, instalaêÂ§êÂ£o de nada.
+**Não tem:** programação, tela de comandos, instalação de nada.
 
-Abra `landing.html` ou vêÂ¡ direto para `curso.html#trilha`. Funciona offline, em
-`file://`, e guarda o seu progresso no prêÂ³prio navegador.
+Abra `landing.html` ou vá direto para `curso.html#trilha`. Funciona offline, em
+`file://`, e guarda o seu progresso no próprio navegador.
 
-EdiêÂ§êÂ£o para pêÂºblico têÂ©cnico: repositêÂ³rio `oswork`.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Edição para público técnico: repositório `oswork`.
