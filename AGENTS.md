@@ -1,6 +1,6 @@
 # OSWork v5 — ediçêo 40+ leigo
 
-Curso estático ARCKHÉ AI PRO sobre organizar o próprio ambiente de IA.
+Curso estático ARCKHÉ AI sobre organizar o próprio ambiente de IA.
 Repositório independente: a ediçêo v2 (público técnico) vive em `../oswork` e **nêo**
 compartilha código, conteúdo nem estado com este.
 
