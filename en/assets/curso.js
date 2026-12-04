@@ -66,7 +66,7 @@
   function save(){ try{ localStorage.setItem(CK, JSON.stringify(state)); }catch(e){} }
 
   /* ==== DELTA v5 — funções isoladas (spec §13, lista fechada de 6 mudanças) ==== */
-  // mudança 4: merge nêo-destrutivo do import (funçêo pura isolada — nêo toca norm()/estado base)
+  // mudança 4: merge não-destrutivo do import (função pura isolada — não toca norm()/estado base)
   function mergeState(oldS,impS){
     var out=norm(JSON.parse(JSON.stringify(oldS)));
     var imp=norm(JSON.parse(JSON.stringify(impS)));
@@ -80,9 +80,9 @@
     });
     return out;
   }
-  // mudança 2: teto de exibiçêo "9+" (revn/pendências)
+  // mudança 2: teto de exibição "9+" (revn/pendências)
   function fmtCount(n){ return n>9?'9+':String(n); }
-  // mudança 5: leitura de data-tempo (fonte única no view da aula) + agregaçêo
+  // mudança 5: leitura de data-tempo (fonte única no view da aula) + agregação
   function tempoOf(k){ var v=aulaEls[k]; return v?(v.getAttribute('data-tempo')||''):''; }
   function tempoMinutes(t){ var m=/([0-9]+)/.exec(t||''); return m?parseInt(m[1],10):0; }
   function tempoStats(){
@@ -212,7 +212,7 @@
     });
   });
 
-  // ---- reflexêo / nota por seçêo (self-explanation) ----
+  // ---- reflexão / nota por seção (self-explanation) ----
   document.querySelectorAll('.view[data-aula] .step').forEach(function(s){ var rb=s.querySelector('.readbtn'); if(!rb||s.querySelector('.reflect')) return; var k=aulaOf(s), key=rb.getAttribute('data-read'); if(!k||!key) return;
     var d=el('details','reflect'), sum=el('summary'); sum.textContent='Reflect — explain in your own words, or write down a question'; d.appendChild(sum);
     var ta=el('textarea','reflecta'); ta.setAttribute('placeholder','Writing in your own words sticks more than rereading.'); ta.value=state.aulas[k].reflect[key]||''; if(ta.value.trim()) d.classList.add('has'); d.appendChild(ta);
@@ -220,7 +220,7 @@
     rb.parentNode.insertBefore(d, rb.nextSibling);
   });
 
-  // ---- recap ativo no fim da aula (fecha com recordaçêo) ----
+  // ---- recap ativo no fim da aula (fecha com recordação) ----
   document.querySelectorAll('.view[data-aula] .col').forEach(function(col){ var k=aulaOf(col); if(!k||col.querySelector('.recap')) return;
     var box=el('div','recap'); box.innerHTML='<p class="rk">Close the lesson</p><p class="rtext">Review now, with active recall &mdash; then these cards come back by themselves at the right time. The track review (button <b>review</b> at the top) mixes questions from <b>all</b> lessons.</p>';
     var actions=el('div','recap-actions');
@@ -289,7 +289,7 @@
         var m=el('mark'); m.className='hl'; try{ range.surroundContents(m); }catch(e){ m.appendChild(range.extractContents()); range.insertNode(m); } return; } } }
   KEYS.forEach(function(k){ var col=aulaEls[k].querySelector('.col'); if(col) state.aulas[k].marks.forEach(function(mk){ wrapFirst(col,mk.text); }); });
 
-  // ---- revisêo espaçada (todo o curso) ----
+  // ---- revisão espaçada (todo o curso) ----
   function allDue(){ var arr=[]; KEYS.forEach(function(k){ var cs=state.aulas[k].cards; for(var id in cs){ if(cs[id].due<=today) arr.push({k:k,id:id}); } }); return arr; }
   function dueCount(){ return allDue().length; }
   function refreshRevn(){ if($('revn')) $('revn').textContent=fmtCount(dueCount()); }
@@ -374,7 +374,7 @@
   scrim.addEventListener('click',closePanels);
   document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',closePanels); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closePanels(); hideTB(); } });
-  // atalhos da revisêo: espaço/enter revela, 1/2/3 avalia
+  // atalhos da revisão: espaço/enter revela, 1/2/3 avalia
   document.addEventListener('keydown',function(e){ var rev=$('revisar'); if(!rev||!rev.classList.contains('on')) return; var body=$('revbody'); if(!body) return;
     if(e.key===' '||e.key==='Enter'){ var sb=body.querySelector('.big'); if(sb&&sb.style.display!=='none'){ e.preventDefault(); sb.click(); } return; }
     var m={'1':0,'2':1,'3':2}; if(e.key in m){ var gr=body.querySelector('.grade'); if(gr&&gr.style.display!=='none'){ var bts=gr.querySelectorAll('button'); if(bts[m[e.key]]){ e.preventDefault(); bts[m[e.key]].click(); } } }
@@ -388,7 +388,7 @@
   if($('wstart')) $('wstart').addEventListener('click',closePanels);
   if(!state.prefs.onboarded){ showWelcome(); state.prefs.onboarded=true; save(); }
 
-  // ---- editor de cartêo (reformular o grifo em pergunta antes de salvar) ----
+  // ---- editor de cartão (reformular o grifo em pergunta antes de salvar) ----
   var cePending=null;
   function openCardEditor(p){ cePending=p; var sug=(p.blockText||'').replace(p.text,'________'); if($('cefront')) $('cefront').value=sug; if($('ceback')) $('ceback').value=p.text; if($('cedit')){ $('cedit').classList.add('on'); scrim.classList.add('on'); } var cf=$('cefront'); if(cf) setTimeout(function(){ cf.focus(); },30); }
   if($('cesave')) $('cesave').addEventListener('click',function(){ if(!cePending) return; var f=($('cefront').value||'').trim(), bk=($('ceback').value||'').trim(); if(!f||!bk) return; state.aulas[cePending.aula].cards['h'+Date.now()]={ front:f, back:bk, due:today, interval:0, ease:2.5, reps:0, src:'grifo' }; save(); cePending=null; closePanels(); refreshRevn(); });

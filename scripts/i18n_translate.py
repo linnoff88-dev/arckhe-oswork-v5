@@ -3,7 +3,7 @@
 
 Rota: OpenRouter + gpt-5.4-nano (a Groq devolveu 403/1010 em 21/09; ver LIMITES.md).
 
-A chave vem do ambiente em tempo de execuçêo (~/projetos/openpcbotv2/.env ou
+A chave vem do ambiente em tempo de execução (~/projetos/openpcbotv2/.env ou
 ~/projetos/wifi/.env) e nunca é impressa. O cache em i18n/<lang>.json é a fonte do
 build: uma unidade já traduzida nunca é reenviada.
 
@@ -25,24 +25,24 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 GLOSSARIO = {
     "en": {
         "pedido completo": "complete request", "critério de pronto": "definition of done",
-        "régua de conferência": "checking ruler", "ficha de orientaçêo": "orientation sheet",
+        "régua de conferência": "checking ruler", "ficha de orientação": "orientation sheet",
         "molde": "template", "cópia datada": "dated copy", "gestora": "manager",
         "professor": "teacher", "trilha": "track", "aula": "lesson",
         "pratique agora": "practice now", "teste-se": "test yourself",
-        "grifar": "highlight", "cartêo": "card", "jornada": "journey",
-        # "script" está na lista que o curso promete nêo usar: roteiro nunca vira script
+        "grifar": "highlight", "cartão": "card", "jornada": "journey",
+        # "script" está na lista que o curso promete não usar: roteiro nunca vira script
         "roteiro de laboratório": "lab worksheet", "roteiro": "worksheet",
-        # "role" aqui é o verbo rolar a página, nêo o substantivo inglês
+        # "role" aqui é o verbo rolar a página, não o substantivo inglês
         "role para estudar": "scroll to study",
     },
     "es": {
         "pedido completo": "pedido completo", "critério de pronto": "criterio de terminado",
-        "régua de conferência": "regla de verificación", "ficha de orientaçêo": "ficha de orientación",
+        "régua de conferência": "regla de verificación", "ficha de orientação": "ficha de orientación",
         "molde": "plantilla", "cópia datada": "copia fechada", "gestora": "gestora",
         "professor": "profesor", "trilha": "ruta", "aula": "lección",
         "pratique agora": "practica ahora", "teste-se": "ponte a prueba",
-        "grifar": "resaltar", "cartêo": "tarjeta", "jornada": "trayecto",
-        # "script"/"guion" estêo na lista que o curso promete nêo usar
+        "grifar": "resaltar", "cartão": "tarjeta", "jornada": "trayecto",
+        # "script"/"guion" estão na lista que o curso promete não usar
         "roteiro de laboratório": "guía de laboratorio", "roteiro": "guía",
         "role para estudar": "desplázate para estudiar",
     },
@@ -58,7 +58,7 @@ def chave():
             m = re.match(r"\s*OPENROUTER_API_KEY\s*=\s*(.+)", linha)
             if m:
                 return m.group(1).strip().strip("'\"")
-    raise SystemExit("OPENROUTER_API_KEY nêo encontrada nos dois .env conhecidos.")
+    raise SystemExit("OPENROUTER_API_KEY não encontrada nos dois .env conhecidos.")
 
 
 def limite(detalhe):

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Portêo das edições EN e ES do OSWork Quick.
+"""Portão das edições EN e ES do OSWork Quick.
 
-O portêo em português nêo serve aqui: a lista de jargêo-sentinela é em português e
+O portão em português não serve aqui: a lista de jargão-sentinela é em português e
 os marcadores mudam de idioma. O que este confere é PARIDADE ESTRUTURAL com o PT —
-a traduçêo nêo pode perder aula, step, figura, prática, cartêo nem manifesto — mais
+a tradução não pode perder aula, step, figura, prática, cartão nem manifesto — mais
 as regras que continuam valendo em qualquer idioma.
 
 Uso:  python3 scripts/validate-locales.py
@@ -17,7 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDIOMAS = ("en", "es")
 
-# a lista-sentinela traduzida: o curso promete nêo usar jargêo de plataforma
+# a lista-sentinela traduzida: o curso promete não usar jargão de plataforma
 SENTINELA = {
     "en": [r"\bterminal\b", r"\binstall\b", r"\bscript\b", r"\bserver\b", r"\brepositor",
            r"\bcommit\b", r"\bbranch\b", r"\bGit\b", r"\bJSON\b", r"\bpipeline\b",
@@ -57,7 +57,7 @@ def conta(doc, pat):
 
 def sem_comentarios(doc):
     """O manifesto de completude cita '<script id="cards-1">' como texto —
-    contar cartões sem remover comentários faz o portêo ler o manifesto."""
+    contar cartões sem remover comentários faz o portão ler o manifesto."""
     return re.sub(r"<!--.*?-->", " ", doc, flags=re.S)
 
 
@@ -74,7 +74,7 @@ def main():
         "recaps": conta(pt, r'class="recap-autor"'),
         "next-action": conta(pt, r'class="next-action"'),
         "manifestos": conta(pt, r"COMPLETUDE aula-"),
-        "exemplos profissêo": conta(pt, r'<p[^>]*data-ex="'),
+        "exemplos profissão": conta(pt, r'<p[^>]*data-ex="'),
         "gterm": conta(pt, r'class="gterm"'),
     }
     cards_pt = sum(len(json.loads(m)) for m in
@@ -99,7 +99,7 @@ def main():
                  "práticas": r'class="practice"',
                 "psafe": r'class="psafe"', "quizzes": r'class="quiz"',
                 "recaps": r'class="recap-autor"', "next-action": r'class="next-action"',
-                "manifestos": r"COMPLETUDE aula-", "exemplos profissêo": r'<p[^>]*data-ex="',
+                "manifestos": r"COMPLETUDE aula-", "exemplos profissão": r'<p[^>]*data-ex="',
                 "gterm": r'class="gterm"',
             }[nome])
             if achado != esperado:
@@ -118,9 +118,9 @@ def main():
             falha(f"{lang}: <meta name=curso> deveria terminar em -{lang} "
                   f"(progresso e cartões ficariam misturados com o PT)")
         if not re.search(r'<html[^>]*lang="%s"' % lang, doc):
-            falha(f"{lang}: <html lang> nêo é {lang}")
+            falha(f"{lang}: <html lang> não é {lang}")
 
-        # 3. tempos preservados (número é fato, nêo texto)
+        # 3. tempos preservados (número é fato, não texto)
         t_pt = re.findall(r'data-tempo="(\d+min)"', pt)
         t_l = re.findall(r'data-tempo="(\d+min)"', doc)
         if t_pt != t_l:
@@ -128,25 +128,25 @@ def main():
 
         # 4. nada de português sobrando nos textos longos
         vis = visivel(doc)
-        sobra = re.findall(r"\b(você|nêo|entêo|também|aula|trabalho|pasta|pedido)\b", vis)
+        sobra = re.findall(r"\b(você|não|então|também|aula|trabalho|pasta|pedido)\b", vis)
         if lang == "en" and len(sobra) > 3:
             falha(f"{lang}: {len(sobra)} palavras em português no texto visível "
                   f"(ex.: {sorted(set(sobra))[:5]})")
 
-        # 5. jargêo-sentinela no idioma de destino
+        # 5. jargão-sentinela no idioma de destino
         for pat in SENTINELA[lang]:
             for mm in re.finditer(pat, vis, re.I):
                 ctx = vis[max(0, mm.start() - 60):mm.end() + 60].replace("\n", " ")
                 if any(a.lower() in ctx.lower() for a in PERMITIDO):
                     continue
-                falha(f"{lang}: jargêo '{mm.group(0)}' — …{ctx.strip()}…")
+                falha(f"{lang}: jargão '{mm.group(0)}' — …{ctx.strip()}…")
 
         # 6. o seletor de idioma existe e aponta para os outros dois
         if 'class="langsel"' not in doc:
             falha(f"{lang}: sem seletor de idioma")
         for outro in ("pt",) + tuple(x for x in IDIOMAS if x != lang):
             if f'data-lang="{outro}"' not in doc:
-                falha(f"{lang}: seletor nêo oferece {outro}")
+                falha(f"{lang}: seletor não oferece {outro}")
 
         # 6b. rótulos gerados por CSS traduzidos (superfície invisível ao HTML)
         css = os.path.join(ROOT, lang, "assets", "i18n.css")
@@ -157,27 +157,27 @@ def main():
             if "PROMESSA" in c:
                 falha(f"{lang}: rótulo CSS .promise ainda em português")
             if 'href="assets/i18n.css"' not in doc:
-                falha(f"{lang}: i18n.css existe mas nêo está ligado na página")
+                falha(f"{lang}: i18n.css existe mas não está ligado na página")
         # 6c. o motor traduzido é o local, nunca o compartilhado em português
         if 'src="../assets/curso.js"' in doc:
             falha(f"{lang}: página carrega o motor em português (../assets/curso.js)")
 
         # 7. os assets compartilhados sobem um nível
         if 'href="assets/aula.css"' in doc:
-            falha(f"{lang}: caminho de asset nêo ajustado (deveria ser ../assets/)")
+            falha(f"{lang}: caminho de asset não ajustado (deveria ser ../assets/)")
 
-        # 8. zero emoji e zero exclamaçêo dupla, como no PT
+        # 8. zero emoji e zero exclamação dupla, como no PT
         CHROME = set("←→↓↑✓✕—…·")
         for ch in set(re.findall("[\U0001F300-\U0001FAFF\U00002600-\U000027BF]", vis)) - CHROME:
             falha(f"{lang}: emoji no texto: {ch!r}")
         if "!!" in vis:
-            falha(f"{lang}: exclamaçêo dupla")
+            falha(f"{lang}: exclamação dupla")
 
         print(f"{lang}: {conta(doc, r'<section[^>]*id="v-aula-')} aulas · "
               f"{cards} cartões · estado '{estado or '?'}'")
 
     # 9. o PT também precisa do seletor: é a página que o portal linka, e sem ele
-    # nêo existe caminho para EN/ES. Foi exatamente o que escapou em 21/09.
+    # não existe caminho para EN/ES. Foi exatamente o que escapou em 21/09.
     import os.path as _op
     for f in ("curso.html", "landing.html"):
         p_pt = os.path.join(ROOT, f)
@@ -186,11 +186,11 @@ def main():
         d_pt = open(p_pt, encoding="utf-8").read()
         if 'class="langsel"' not in d_pt:
             falha(f"pt/{f}: sem seletor de idioma — quem chega pelo português "
-                  f"nêo alcança EN/ES")
+                  f"não alcança EN/ES")
             continue
         for l in IDIOMAS:
             if f'data-lang="{l}"' not in d_pt:
-                falha(f"pt/{f}: seletor nêo oferece {l}")
+                falha(f"pt/{f}: seletor não oferece {l}")
     # 10. todo destino do seletor, nos três idiomas, tem de existir em disco
     for pasta in ("", ) + IDIOMAS:
         for f in ("curso.html", "landing.html"):

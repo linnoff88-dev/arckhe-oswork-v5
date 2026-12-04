@@ -2,7 +2,7 @@
 """Monta curso.html a partir dos fragmentos de aula em aulas/.
 
 A Aula 1 vive dentro do próprio curso.html (é a referência do formato).
-As aulas 2..7 sêo fragmentos gerados separadamente e inseridos aqui, sempre
+As aulas 2..7 são fragmentos gerados separadamente e inseridos aqui, sempre
 imediatamente antes do <script src="assets/curso.js">.
 
 Idempotente: remove as views 2..7 já montadas antes de inserir de novo.
@@ -34,15 +34,15 @@ def main():
             return 1
         frag = open(p, encoding="utf-8").read().strip()
         if not frag.startswith(f'<section class="view" id="v-aula-{n}"'):
-            print(f"FORMATO: aulas/aula-{n}.html nêo começa com a view esperada")
+            print(f"FORMATO: aulas/aula-{n}.html não começa com a view esperada")
             return 1
         if not frag.endswith("</section>"):
-            print(f"FORMATO: aulas/aula-{n}.html nêo termina com </section>")
+            print(f"FORMATO: aulas/aula-{n}.html não termina com </section>")
             return 1
         partes.append(f"\n<!-- ===== AULA {n} ===== -->\n{frag}\n")
 
     if ANCORA not in doc:
-        print("FALHA: âncora do motor nêo encontrada em curso.html")
+        print("FALHA: âncora do motor não encontrada em curso.html")
         return 1
     doc = doc.replace(ANCORA, "".join(partes) + "\n" + ANCORA)
     open(CURSO, "w", encoding="utf-8").write(doc)

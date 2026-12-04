@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Monta en/ e es/ a partir do PT e dos dicionários em i18n/. Build offline.
 
-Nêo chama API. Uma unidade sem traduçêo INTERROMPE o build — página meio traduzida
+Não chama API. Uma unidade sem tradução INTERROMPE o build — página meio traduzida
 é pior que página ausente, porque passa despercebida.
 
 O que muda por idioma:
   - <html lang>, <title>, texto, atributos lidos pelo aluno e os cartões
   - <meta name="curso">: osworkq -> osworkq-en / osworkq-es, para o progresso ficar
     isolado por idioma (cartões do aluno guardam o texto; misturar idiomas sujaria
-    a revisêo espaçada)
+    a revisão espaçada)
   - assets/curso.js: os literais de interface, recortados por deslocamento
   - caminhos relativos: assets/ continua compartilhado via ../assets/
   - um seletor de idioma no topo, preservando a aula aberta (a âncora)
@@ -30,7 +30,7 @@ PULAR_TAGS = {"script", "style"}
 IDIOMAS = {"en": "en", "es": "es"}
 ROTULO = {"pt": "Português", "en": "English", "es": "Español"}
 
-# mesma convençêo do extrator: os nomes de idioma nêo se traduzem
+# mesma convenção do extrator: os nomes de idioma não se traduzem
 NAO_TRADUZ = {"Português", "English", "Español"}
 
 faltando = set()
@@ -82,7 +82,7 @@ def seletor(lang, pagina="curso.html"):
     return '<div class="langsel">' + "".join(links) + "</div>"
 
 
-# o CSS e a capa sêo compartilhados e sobem um nível; o MOTOR nêo, porque cada
+# o CSS e a capa são compartilhados e sobem um nível; o MOTOR não, porque cada
 # idioma tem a sua cópia traduzida em <lang>/assets/curso.js. Mandar curso.js para
 # ../assets/ faz a página traduzida carregar o motor em português — a interface
 # volta ao PT sem nenhum erro aparecer.
@@ -150,7 +150,7 @@ def traduz_html(caminho, d, lang, saida):
     # seletor de idioma, logo depois da marca, preservando a âncora ao trocar
     pagina = os.path.basename(saida)
     # o PT já traz um seletor, com caminhos relativos à RAIZ. De dentro de en/ ou es/
-    # esses caminhos apontam para o lugar errado (en/en/curso.html), entêo o antigo sai
+    # esses caminhos apontam para o lugar errado (en/en/curso.html), então o antigo sai
     # e entra o do idioma. Também remove o script da âncora, que é reinserido depois.
     for velho in soup.select(".langsel"):
         velho.decompose()
@@ -253,7 +253,7 @@ def main():
         print(f"{lang}/: curso.html, landing.html, index.html, assets/curso.js")
 
     # o PT também precisa do seletor: sem ele, quem chega pela página em português
-    # (a que o portal linka) nêo tem como alcançar os outros dois idiomas.
+    # (a que o portal linka) não tem como alcançar os outros dois idiomas.
     # Roda DEPOIS de scripts/build.py, que reescreve curso.html inteiro.
     for f in ("curso.html", "landing.html"):
         p = os.path.join(ROOT, f)
@@ -268,7 +268,7 @@ def main():
         m_course = re.search(r'<span class="course">.*?</span>', bruto, re.S)
         alvo = m_brand or m_course
         if not alvo:
-            print(f"  aviso: {f} sem a marca; seletor do PT nêo inserido")
+            print(f"  aviso: {f} sem a marca; seletor do PT não inserido")
             continue
         j = alvo.end()
         novo = bruto[:j] + "\n  " + seletor("pt", f) + bruto[j:]
@@ -286,7 +286,7 @@ def main():
         print("assets/aula.css: estilo do seletor de idioma acrescentado")
 
     if faltando:
-        print(f"\nBUILD INTERROMPIDO: {len(faltando)} unidades sem traduçêo.")
+        print(f"\nBUILD INTERROMPIDO: {len(faltando)} unidades sem tradução.")
         for s in list(sorted(faltando))[:8]:
             print("  •", repr(s)[:110])
         return 1
