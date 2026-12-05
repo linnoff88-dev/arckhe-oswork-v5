@@ -1,3 +1,1 @@
-/* rótulos gerados por CSS, traduzidos (build_locales.py) */
-.promise::before{content:"PROMISE"}
-.psafe::before{content:"✓ safe — "}
+.promise:before{content:"PROMISE"}.psafe:before{content:"✓ safe — "}
